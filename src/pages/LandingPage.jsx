@@ -31,7 +31,7 @@ const modules = {
 };
 
 const reasons = [
-  ["Less chasing. More knowing.", "Dispatch, operations, and finance work from the same live picture — no spreadsheet wrangling."],
+  ["One source of truth", "Dispatch, operations, and finance work from the same live information — no duplicate entry or spreadsheet wrangling."],
   ["Alerts that matter, only", "Geofence, idle, service-due, and compliance alerts tuned so your team stops ignoring them."],
   ["Compliance without paperwork piles", "Inspections and driver records captured in the app and filed automatically for audit."],
   ["Made for the people in the cab", "A clear driver experience for assignments, documents, and updates from the road."]
@@ -105,17 +105,17 @@ export function LandingPage({ onAuthenticated }) {
       <section className="landing-hero" id="top">
         <div>
           <p className="landing-kicker">Fleet management platform</p>
-          <h1>Every vehicle.<br />Every route.<br /><em>Under control.</em></h1>
+          <h1>Complete fleet management,<br /><em>from dispatch to delivery.</em></h1>
           <p className="landing-intro">
-            Fleet Edge brings dispatch, live tracking, maintenance, compliance,
-            payroll, and invoicing into one calm, clear dashboard — so your
-            whole operation works from the same picture.
+            Manage loads, drivers, live tracking, maintenance, payroll, and
+            invoicing from one connected platform built for transportation
+            companies.
           </p>
           <div className="landing-actions">
             <button className="landing-btn" onClick={openSignIn}>Sign in to Fleet Edge</button>
             <a className="landing-btn landing-btn-ghost" href="#platform">See the platform</a>
           </div>
-          <p className="landing-note">For dispatch, drivers, operations, and finance teams.</p>
+          <p className="landing-note">Built for dispatchers, drivers, operations managers, and finance teams.</p>
         </div>
         <img className="landing-hero-photo" src={heroHighway}
           alt="Aerial view of semi-trucks travelling on a multi-lane highway at sunset" />
@@ -130,15 +130,15 @@ export function LandingPage({ onAuthenticated }) {
           alt="Aerial night view of a distribution yard with trucks docked at loading bays" />
         <div>
           <p className="landing-kicker">Around the clock</p>
-          <h2>Built for yards that never really sleep</h2>
-          <p>From a local fleet to units across provinces — the same dashboard, the same clarity, at 2pm or 2am.</p>
+          <h2>Designed for operations that run around the clock</h2>
+          <p>Whether you manage a local fleet or units across provinces, your team works from the same accurate, up-to-date information — day or night.</p>
         </div>
       </section>
 
       <section className="landing-section" id="platform">
         <p className="landing-kicker">The platform</p>
-        <h2>One system for the whole operation</h2>
-        <p className="landing-lede">Not five disconnected tools. Pick a module — everything feeds the same live record for each vehicle and driver.</p>
+        <h2>One connected system for your entire operation</h2>
+        <p className="landing-lede">Replace disconnected tools and spreadsheets with integrated modules that share the same vehicle, driver, and load records.</p>
         <div className="landing-tabs" role="tablist" aria-label="Platform modules">
           {Object.entries(modules).map(([key, m]) => (
             <button key={key} role="tab" aria-selected={active === key}
@@ -153,8 +153,8 @@ export function LandingPage({ onAuthenticated }) {
       </section>
 
       <section className="landing-section" id="why">
-        <p className="landing-kicker">Why teams switch</p>
-        <h2>Less chasing. More knowing.</h2>
+        <p className="landing-kicker">Why Fleet Edge</p>
+        <h2>Why transportation teams choose Fleet Edge</h2>
         <div className="landing-driver">
           <img src={driverCab}
             alt="A Fleet Edge driver at the wheel of a semi-truck on the highway, using the in-cab display" />
@@ -172,7 +172,7 @@ export function LandingPage({ onAuthenticated }) {
 
       <section className="landing-section" id="how-it-works">
         <p className="landing-kicker">Getting started</p>
-        <h2>From sign-in to dispatch in three steps</h2>
+        <h2>Get started in three simple steps</h2>
         <div className="landing-grid landing-grid-3">
           {steps.map(([n, title, text]) => (
             <article className="landing-step" key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>
@@ -190,14 +190,14 @@ export function LandingPage({ onAuthenticated }) {
 
       <section className="landing-section" id="faq">
         <p className="landing-kicker">Questions</p>
-        <h2>Before you ask</h2>
+        <h2>Frequently asked questions</h2>
         <div className="landing-faq">
           {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         </div>
       </section>
 
       <footer className="landing-footer">
-        <span><strong>Fleet Edge</strong> — transportation operations, under control.</span>
+        <span><strong>Fleet Edge</strong> — complete fleet management, from dispatch to delivery.</span>
         <nav aria-label="Footer">
           <a href="#platform">Platform</a><a href="#how-it-works">How it works</a>
           <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button className="landing-footer-signin" onClick={openSignIn}>Sign in</button>
