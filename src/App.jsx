@@ -4,7 +4,7 @@ import { moduleCatalogToNavItems, moduleCatalogToOptions, navItems } from "./con
 import { initialState } from "./data/initialState.js";
 import { AdminAccessView } from "./components/features/admin/AdminAccessView.jsx";
 import { AdminSetupPanel } from "./components/features/admin/AdminSetupPanel.jsx";
-import { AuthView } from "./components/features/auth/AuthView.jsx";
+import { LandingPage } from "./pages/LandingPage.jsx";
 import { DashboardView } from "./components/features/dashboard/DashboardView.jsx";
 import { DispatchView } from "./components/features/dispatch/DispatchView.jsx";
 import { DriverView } from "./components/features/driver-app/DriverView.jsx";
@@ -535,7 +535,7 @@ function App() {
   const viewTitle = app.activeView === "loadDetail" ? "Load Detail" : moduleNavItems.find(([id]) => id === app.activeView)?.[2] || "Dashboard";
 
   if (!hasValidSession) {
-    return <AuthView onAuthenticated={handleAuthenticated} />;
+    return <LandingPage onAuthenticated={handleAuthenticated} />;
   }
 
   if (app.activeView === "dispatch" && canAccess("dispatch")) {
