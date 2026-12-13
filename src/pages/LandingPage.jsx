@@ -50,38 +50,46 @@ const faqs = [
   ["I already use Fleet Edge. Has anything changed?", "No. Your account, data, and sign-in remain the same."]
 ];
 
-function DashboardPreview() {
-  return (
-    <div className="landing-preview" aria-hidden="true">
-      <div className="landing-preview-bar"><span /><span /><span /><strong>Live Fleet — Command Center</strong></div>
-      <div className="landing-map">
-        <svg viewBox="0 0 560 300" role="presentation">
-          <defs>
-            <linearGradient id="rb-route" x1="0" x2="1">
-              <stop offset="0%" stopColor="#2563eb" />
-              <stop offset="100%" stopColor="#22d3ee" />
-            </linearGradient>
-          </defs>
-          <path className="landing-map-grid" d="M0 60H560M0 120H560M0 180H560M0 240H560M80 0V300M170 0V300M260 0V300M350 0V300M440 0V300" />
-          <path className="landing-map-road" d="M-20 250C110 210 150 120 280 132C410 144 430 70 580 42" />
-          <path className="landing-map-route" d="M42 248C150 222 196 146 292 150C388 154 424 92 516 70" />
-          <circle cx="42" cy="248" r="9" /><circle cx="292" cy="150" r="9" /><circle cx="516" cy="70" r="9" />
-        </svg>
-        <span className="landing-map-label label-start">Depot</span>
-        <span className="landing-map-label label-mid">In transit</span>
-        <span className="landing-map-label label-end">Delivery</span>
-      </div>
-      <div className="landing-preview-cards">
-        <span><strong>Dispatch</strong>Loads & assignments</span>
-        <span><strong>Maintenance</strong>Service & repairs</span>
-        <span><strong>Payroll</strong>Driver pay & expenses</span>
-      </div>
-    </div>
-  );
-}
 
 export function LandingPage({ onAuthenticated }) {
   const [active, setActive] = useState("tracking");
+  const [showSignIn, setShowSignIn] = useState(
+    () => typeof window !== "undefined" && window.location.hash === "#sign-in"
+  );
+  const openSignIn = () => {
+    setShowSignIn(true);
+    window.location.hash = "sign-in";
+    window.scrollTo({ top: 0 });
+  };
+  const closeSignIn = () => {
+    setShowSignIn(false);
+    window.location.hash = "top";
+    window.scrollTo({ top: 0 });
+  };
+  if (showSignIn) {
+    return (
+      <main className="landing-page landing-signin-page">
+        <header className="landing-header">
+          <button className="landing-logo landing-logo-button" onClick={closeSignIn} aria-label="Back to Fleet Edge home">
+            <span className="landing-logo-mark">FE</span><span>Fleet Edge</span>
+          </button>
+          <button className="landing-btn landing-btn-ghost landing-btn-small" onClick={closeSignIn}>← Back to home</button>
+        </header>
+        <section className="landing-signin-hero">
+          <p className="landing-kicker">Welcome back</p>
+          <h1>Sign in</h1>
+          <p>Choose how you would like to sign in to Fleet Edge.</p>
+        </section>
+        <div className="landing-auth landing-auth-page">
+          <AuthView onAuthenticated={onAuthenticated} />
+        </div>
+        <p className="landing-signin-note">
+          New here? Create an account from the sign-in options above — a company
+          admin will approve your access. For pricing, contact our support team.
+        </p>
+      </main>
+    );
+  }
   const module = modules[active];
   return (
     <main className="landing-page">
@@ -91,7 +99,7 @@ export function LandingPage({ onAuthenticated }) {
           <a href="#platform">Platform</a><a href="#why">Why Fleet Edge</a>
           <a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
         </nav>
-        <a className="landing-btn landing-btn-small" href="#sign-in">Sign in</a>
+        <button className="landing-btn landing-btn-small" onClick={openSignIn}>Sign in</button>
       </header>
 
       <section className="landing-hero" id="top">
@@ -104,16 +112,13 @@ export function LandingPage({ onAuthenticated }) {
             whole operation works from the same picture.
           </p>
           <div className="landing-actions">
-            <a className="landing-btn" href="#sign-in">Sign in to Fleet Edge</a>
+            <button className="landing-btn" onClick={openSignIn}>Sign in to Fleet Edge</button>
             <a className="landing-btn landing-btn-ghost" href="#platform">See the platform</a>
           </div>
           <p className="landing-note">For dispatch, drivers, operations, and finance teams.</p>
         </div>
-        <div className="landing-hero-visual">
-          <img className="landing-hero-photo" src={heroHighway}
-            alt="Aerial view of semi-trucks travelling on a multi-lane highway at sunset" />
-          <DashboardPreview />
-        </div>
+        <img className="landing-hero-photo" src={heroHighway}
+          alt="Aerial view of semi-trucks travelling on a multi-lane highway at sunset" />
       </section>
 
       <section className="landing-strip" aria-label="Capabilities">
@@ -175,20 +180,12 @@ export function LandingPage({ onAuthenticated }) {
         </div>
       </section>
 
-      <section className="landing-signin" id="sign-in">
-        <div>
-          <p className="landing-kicker">Secure access</p>
-          <h2>See your fleet the way it should look</h2>
-          <p>Sign in with Google, Apple, or your work email to open your operations dashboard. New here? Create an account and a company admin will approve your access.</p>
-        </div>
-        <div className="landing-auth"><AuthView onAuthenticated={onAuthenticated} /></div>
-      </section>
 
       <section className="landing-pricing" id="pricing">
         <p className="landing-kicker">Pricing</p>
         <h2>Talk to our support team about rates</h2>
         <p>Every fleet is different, so we do not publish rates on this page. Contact our support team and we will discuss pricing based on your fleet size and the modules you need.</p>
-        <a className="landing-btn" href="#sign-in">Sign in to get started</a>
+        <button className="landing-btn" onClick={openSignIn}>Sign in to get started</button>
       </section>
 
       <section className="landing-section" id="faq">
@@ -203,7 +200,7 @@ export function LandingPage({ onAuthenticated }) {
         <span><strong>Fleet Edge</strong> — transportation operations, under control.</span>
         <nav aria-label="Footer">
           <a href="#platform">Platform</a><a href="#how-it-works">How it works</a>
-          <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#sign-in">Sign in</a>
+          <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button className="landing-footer-signin" onClick={openSignIn}>Sign in</button>
         </nav>
       </footer>
     </main>

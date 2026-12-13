@@ -115,3 +115,18 @@
   .landing-hero-photo { height:260px; }
   .landing-photo-band img { height:280px; }
 }
+
+/* Separate Sign in page */
+.landing-page button.landing-btn { cursor:pointer; font:inherit; }
+.landing-logo-button { background:none; border:0; cursor:pointer; font:inherit; padding:0; }
+.landing-footer-signin { background:none; border:0; cursor:pointer; color:var(--lp-muted); font:inherit; font-weight:600; font-size:15px; padding:0; }
+.landing-footer-signin:hover { color:var(--lp-cyan); }
+.landing-hero-photo { height:520px; }
+.landing-signin-page { min-height:100vh; }
+.landing-signin-hero { text-align:center; max-width:640px; margin:48px auto 8px; padding:0 24px; }
+.landing-signin-hero h1 { font-size:clamp(42px,6vw,60px); margin:0 0 14px; letter-spacing:-.02em; }
+.landing-signin-hero p { color:var(--lp-muted); line-height:1.65; margin:0; font-size:17px; }
+.landing-auth-page { max-width:520px; margin:28px auto 0; box-shadow:0 30px 70px rgba(0,0,0,.45); }
+.landing-signin-note { text-align:center; color:var(--lp-dim); max-width:520px; margin:22px auto 64px; padding:0 24px; line-height:1.65; font-size:14px; }
+@media (max-width:900px) { .landing-hero-photo { height:320px; } }
+.landing-auth-page .auth-panel > div:nth-child(2) { display:none; }
