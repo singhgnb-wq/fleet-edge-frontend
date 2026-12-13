@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AuthView } from "../components/features/auth/AuthView.jsx";
 import "../styles/landing.css";
+import { heroHighway, distributionYard, driverCab } from "./landingImages.js";
 
 const modules = {
   tracking: {
@@ -108,11 +109,25 @@ export function LandingPage({ onAuthenticated }) {
           </div>
           <p className="landing-note">For dispatch, drivers, operations, and finance teams.</p>
         </div>
-        <DashboardPreview />
+        <div className="landing-hero-visual">
+          <img className="landing-hero-photo" src={heroHighway}
+            alt="Aerial view of semi-trucks travelling on a multi-lane highway at sunset" />
+          <DashboardPreview />
+        </div>
       </section>
 
       <section className="landing-strip" aria-label="Capabilities">
         {["Dispatch", "Live Tracking", "Fleet", "Maintenance", "Compliance", "Driver App", "Payroll", "Invoicing"].map((c) => <span key={c}>{c}</span>)}
+      </section>
+
+      <section className="landing-photo-band">
+        <img src={distributionYard}
+          alt="Aerial night view of a distribution yard with trucks docked at loading bays" />
+        <div>
+          <p className="landing-kicker">Around the clock</p>
+          <h2>Built for yards that never really sleep</h2>
+          <p>From a local fleet to units across provinces — the same dashboard, the same clarity, at 2pm or 2am.</p>
+        </div>
       </section>
 
       <section className="landing-section" id="platform">
@@ -135,6 +150,14 @@ export function LandingPage({ onAuthenticated }) {
       <section className="landing-section" id="why">
         <p className="landing-kicker">Why teams switch</p>
         <h2>Less chasing. More knowing.</h2>
+        <div className="landing-driver">
+          <img src={driverCab}
+            alt="A Fleet Edge driver at the wheel of a semi-truck on the highway, using the in-cab display" />
+          <div>
+            <h3>Made for the people in the cab</h3>
+            <p>A clear driver experience for assignments, inspections, documents, and updates from the road — so drivers spend less time on paperwork and more time driving safely.</p>
+          </div>
+        </div>
         <div className="landing-grid">
           {reasons.map(([title, text]) => (
             <article className="landing-card" key={title}><h3>{title}</h3><p>{text}</p></article>
