@@ -195,3 +195,25 @@
   .landing-headline .landing-line { opacity:1; transform:none; }
   .landing-headline .landing-line-2::after { transform:scaleX(1); }
 }
+/* Alignment fixes: one consistent left edge + balanced headline wrapping */
+.landing-header, .landing-hero, .landing-section, .landing-strip,
+.landing-photo-band, .landing-footer { max-width:1200px; padding-left:32px; padding-right:32px; }
+.landing-header { padding-top:20px; padding-bottom:20px; }
+.landing-hero { grid-template-columns:1.08fr .92fr; gap:48px; align-items:center; padding-top:52px; padding-bottom:72px; }
+.landing-logo { line-height:1; }
+.landing-logo-mark { flex:none; }
+.landing-nav { gap:24px; white-space:nowrap; }
+.landing-hero .landing-kicker,
+.landing-hero h1,
+.landing-hero .landing-intro,
+.landing-hero .landing-actions,
+.landing-hero .landing-note { margin-left:0; text-align:left; }
+.landing-hero h1 { font-size:clamp(40px,4.4vw,58px); line-height:1.08; text-wrap:balance; }
+.landing-headline .landing-line { text-wrap:balance; }
+.landing-intro { max-width:540px; }
+@media (max-width:1024px) { .landing-nav { display:none; } }
+@media (max-width:900px) {
+  .landing-header, .landing-hero, .landing-section, .landing-strip,
+  .landing-photo-band, .landing-footer { padding-left:22px; padding-right:22px; }
+  .landing-hero { grid-template-columns:1fr; }
+}
