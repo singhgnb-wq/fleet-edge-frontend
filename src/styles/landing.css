@@ -145,3 +145,53 @@
 .landing-auth .ghost-button { border-color:#2563eb; color:#2563eb; font-weight:700; }
 .landing-auth .ghost-button:hover { background:#eef4ff; border-color:#2563eb; }
 .landing-auth .auth-api-note { display:none; }
+/* Hero headline + logo animation */
+.landing-logo-mark {
+  background: linear-gradient(120deg,#2563eb,#22d3ee,#2563eb);
+  background-size:200% 200%;
+  animation: lp-logo-flow 5s ease infinite;
+  box-shadow:0 0 0 0 rgba(34,211,238,.45);
+}
+@keyframes lp-logo-flow {
+  0%,100% { background-position:0% 50%; box-shadow:0 0 0 0 rgba(34,211,238,.35); }
+  50% { background-position:100% 50%; box-shadow:0 0 22px 2px rgba(34,211,238,.35); }
+}
+.landing-kicker-animated { display:flex; align-items:center; gap:9px; }
+.landing-live-dot {
+  width:8px; height:8px; border-radius:50%; background:#22d3ee; flex:none;
+  animation: lp-pulse 1.8s ease-out infinite;
+}
+@keyframes lp-pulse {
+  0% { box-shadow:0 0 0 0 rgba(34,211,238,.55); }
+  70% { box-shadow:0 0 0 10px rgba(34,211,238,0); }
+  100% { box-shadow:0 0 0 0 rgba(34,211,238,0); }
+}
+.landing-headline .landing-line { display:block; opacity:0; transform:translateY(26px); animation:lp-rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.landing-headline .landing-line-2 { animation-delay:.28s; }
+@keyframes lp-rise { to { opacity:1; transform:translateY(0); } }
+.landing-headline em {
+  background:linear-gradient(90deg,#2563eb,#22d3ee,#60a5fa,#22d3ee,#2563eb);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:lp-gradient 6s ease infinite;
+  position:relative;
+}
+@keyframes lp-gradient {
+  0%,100% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+}
+.landing-headline .landing-line-2 { position:relative; width:fit-content; max-width:100%; }
+.landing-headline .landing-line-2::after {
+  content:""; position:absolute; left:0; bottom:-8px; height:4px; width:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#22d3ee,transparent);
+  transform-origin:left; transform:scaleX(0);
+  animation:lp-underline 1.1s .85s cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes lp-underline { to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .landing-logo-mark, .landing-live-dot, .landing-headline .landing-line,
+  .landing-headline em, .landing-headline .landing-line-2::after { animation:none; }
+  .landing-headline .landing-line { opacity:1; transform:none; }
+  .landing-headline .landing-line-2::after { transform:scaleX(1); }
+}

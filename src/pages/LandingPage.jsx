@@ -104,8 +104,8 @@ export function LandingPage({ onAuthenticated }) {
 
       <section className="landing-hero" id="top">
         <div>
-          <p className="landing-kicker">Fleet management platform</p>
-          <h1>Complete fleet management,<br /><em>from dispatch to delivery.</em></h1>
+          <p className="landing-kicker landing-kicker-animated"><span className="landing-live-dot" aria-hidden="true" />Fleet management platform</p>
+          <h1 className="landing-headline"><span className="landing-line landing-line-1">Complete fleet management,</span><span className="landing-line landing-line-2"><em>from dispatch to delivery.</em></span></h1>
           <p className="landing-intro">
             Manage loads, drivers, live tracking, maintenance, payroll, and
             invoicing from one connected platform built for transportation
