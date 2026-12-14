@@ -227,3 +227,6 @@
   .landing-hero h1 { font-size:34px; }
   .landing-intro { font-size:15.5px; }
 }
+/* Headline smaller per review */
+.landing-hero h1 { font-size:clamp(30px,3vw,40px); line-height:1.15; }
+@media (max-width:640px) { .landing-hero h1 { font-size:30px; } }
