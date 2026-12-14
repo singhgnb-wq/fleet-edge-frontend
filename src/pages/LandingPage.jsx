@@ -116,10 +116,6 @@ export function LandingPage({ onAuthenticated }) {
             <a className="landing-btn landing-btn-ghost" href="#platform">See the platform</a>
           </div>
           <p className="landing-note">Built for dispatchers, drivers, operations managers, and finance teams.</p>
-          <div className="landing-video-caption">
-            <strong>Dispatch · Live tracking · Maintenance</strong>
-            <span>Payroll · Invoicing · Compliance — one platform</span>
-          </div>
         </div>
         <div className="landing-hero-video-wrap">
           <video className="landing-hero-photo landing-hero-video" autoPlay muted loop playsInline

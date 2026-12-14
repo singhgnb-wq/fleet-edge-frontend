@@ -263,3 +263,7 @@ body:has(.landing-page) { background:#081426; }
   position:static; margin-top:28px; max-width:540px;
   background:rgba(14,34,66,.72);
 }
+/* Front page spacing after caption removal: text centred with video */
+.landing-hero { align-items:center; padding-top:40px; padding-bottom:56px; }
+.landing-hero > div:first-child { padding-top:0; }
+@media (max-width:900px) { .landing-hero { padding-top:32px; padding-bottom:44px; } }
