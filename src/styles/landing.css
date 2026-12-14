@@ -258,3 +258,8 @@ body:has(.landing-page) { background:#081426; }
 }
 .landing-video-caption span { color:#b9cdf2; font-size:13px; }
 @media (prefers-reduced-motion: reduce) { .landing-hero-video { display:none; } }
+/* Services caption moved under hero text */
+.landing-hero .landing-video-caption {
+  position:static; margin-top:28px; max-width:540px;
+  background:rgba(14,34,66,.72);
+}
