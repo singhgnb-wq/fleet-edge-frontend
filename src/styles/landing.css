@@ -233,3 +233,10 @@
 /* Full-page dark background: no white strip below the landing/sign-in page */
 body:has(.landing-page) { background:#081426; }
 .landing-page { min-height:100vh; min-height:100dvh; }
+/* Move hero text up toward the top, aligned with the photo */
+.landing-hero { align-items:start; padding-top:28px; }
+.landing-hero > div:first-child { padding-top:18px; }
+@media (max-width:900px) {
+  .landing-hero { padding-top:32px; }
+  .landing-hero > div:first-child { padding-top:0; }
+}
