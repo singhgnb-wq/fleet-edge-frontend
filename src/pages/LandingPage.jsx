@@ -34,7 +34,7 @@ const reasons = [
   ["One source of truth", "Dispatch, operations, and finance work from the same live information — no duplicate entry or spreadsheet wrangling."],
   ["Alerts that matter, only", "Geofence, idle, service-due, and compliance alerts tuned so your team stops ignoring them."],
   ["Compliance without paperwork piles", "Inspections and driver records captured in the app and filed automatically for audit."],
-  ["Made for the people in the cab", "A clear driver experience for assignments, documents, and updates from the road."]
+  ["Driver-friendly experience", "A clear driver experience for assignments, documents, and updates from the road."]
 ];
 
 const steps = [
@@ -129,7 +129,7 @@ export function LandingPage({ onAuthenticated }) {
         <img src={distributionYard}
           alt="Aerial night view of a distribution yard with trucks docked at loading bays" />
         <div>
-          <p className="landing-kicker">Around the clock</p>
+          <p className="landing-kicker">Built for busy yards</p>
           <h2>Designed for operations that run around the clock</h2>
           <p>Whether you manage a local fleet or units across provinces, your team works from the same accurate, up-to-date information — day or night.</p>
         </div>

@@ -240,3 +240,10 @@ body:has(.landing-page) { background:#081426; }
   .landing-hero { padding-top:32px; }
   .landing-hero > div:first-child { padding-top:0; }
 }
+/* Spacing review fixes */
+.landing-hero { padding-bottom:48px; }
+.landing-hero-photo { height:460px; }
+.landing-hero h1 { margin-bottom:30px; }
+.landing-section h2, .landing-signin h2, .landing-pricing h2 { font-size:clamp(26px,2.6vw,32px); }
+.landing-photo-band h2 { font-size:clamp(24px,2.4vw,30px); }
+@media (max-width:900px) { .landing-hero-photo { height:320px; } }
