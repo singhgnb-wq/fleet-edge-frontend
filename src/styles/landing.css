@@ -231,5 +231,5 @@
 .landing-hero h1 { font-size:clamp(30px,3vw,40px); line-height:1.15; }
 @media (max-width:640px) { .landing-hero h1 { font-size:30px; } }
 /* Full-page dark background: no white strip below the landing/sign-in page */
-body:has(.landing) { background:#081426; }
-.landing { min-height:100vh; min-height:100dvh; }
+body:has(.landing-page) { background:#081426; }
+.landing-page { min-height:100vh; min-height:100dvh; }
