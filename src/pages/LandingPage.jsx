@@ -6,9 +6,9 @@ import { heroHighway, distributionYard, driverCab } from "./landingImages.js";
 const modules = {
   tracking: {
     label: "Live Tracking",
-    title: "See every vehicle, in real time",
-    text: "GPS positions, routes, and ETAs in one live view, so dispatch answers from facts — not phone calls.",
-    items: ["Live fleet map", "Route and ETA view", "Geofence and idle alerts", "Trip history per vehicle"]
+    title: "Easy integration with tracking systems",
+    text: "Connect your existing GPS and ELD tracking systems to Fleet Edge and see every vehicle in real time — positions, routes, and ETAs in one live view, so dispatch answers from facts, not phone calls.",
+    items: ["Easy integration with tracking systems", "Live fleet map", "Route and ETA view", "Geofence and idle alerts", "Trip history per vehicle"]
   },
   maintenance: {
     label: "Maintenance",
