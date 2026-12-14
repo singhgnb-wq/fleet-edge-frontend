@@ -247,3 +247,14 @@ body:has(.landing-page) { background:#081426; }
 .landing-section h2, .landing-signin h2, .landing-pricing h2 { font-size:clamp(26px,2.6vw,32px); }
 .landing-photo-band h2 { font-size:clamp(24px,2.4vw,30px); }
 @media (max-width:900px) { .landing-hero-photo { height:320px; } }
+/* Hero video */
+.landing-hero-video-wrap { position:relative; }
+.landing-hero-video { object-fit:cover; display:block; width:100%; }
+.landing-video-caption {
+  position:absolute; left:16px; right:16px; bottom:16px;
+  display:grid; gap:2px; padding:12px 16px; border-radius:14px;
+  background:rgba(8,20,38,.78); border:1px solid rgba(147,197,253,.35);
+  backdrop-filter:blur(8px); color:#f2f7ff; font-size:14px;
+}
+.landing-video-caption span { color:#b9cdf2; font-size:13px; }
+@media (prefers-reduced-motion: reduce) { .landing-hero-video { display:none; } }

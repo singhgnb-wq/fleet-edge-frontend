@@ -117,8 +117,16 @@ export function LandingPage({ onAuthenticated }) {
           </div>
           <p className="landing-note">Built for dispatchers, drivers, operations managers, and finance teams.</p>
         </div>
-        <img className="landing-hero-photo" src={heroHighway}
-          alt="Aerial view of semi-trucks travelling on a multi-lane highway at sunset" />
+        <div className="landing-hero-video-wrap">
+          <video className="landing-hero-photo landing-hero-video" autoPlay muted loop playsInline
+            poster={heroHighway} aria-label="Aerial video of trucks travelling on a highway">
+            <source src="https://assets.mixkit.co/videos/39943/39943-720.mp4" type="video/mp4" />
+          </video>
+          <div className="landing-video-caption">
+            <strong>Dispatch · Live tracking · Maintenance</strong>
+            <span>Payroll · Invoicing · Compliance — one platform</span>
+          </div>
+        </div>
       </section>
 
       <section className="landing-strip" aria-label="Capabilities">
