@@ -3,10 +3,12 @@ import { AuthView } from "../components/features/auth/AuthView.jsx";
 import { FleetBrand } from "../components/FleetBrand.jsx";
 import { Icon } from "../components/Icon.jsx";
 import highway from "../assets/images/fleet-highway.webp";
-import poster from "../assets/images/heroHighway.webp";
+import tracking from "../assets/images/fleet-tracking.webp";
+import invoicing from "../assets/images/fleet-invoicing.webp";
+import { FleetTour } from "../components/FleetTour.jsx";
 import yard from "../assets/images/distributionYard.webp";
 import driver from "../assets/images/driverCab.webp";
-import truck from "../assets/images/fleet-road.webp";
+import service from "../assets/images/fleet-service.webp";
 import "../styles/landing.css";
 
 const links = [
@@ -18,7 +20,8 @@ const modules = [
   {
     id: "tracking", label: "Live tracking", title: "Connect your tracking systems",
     copy: "Bring GPS and electronic logging device (ELD) data into Fleet Edge. Dispatchers can check a truck’s location and the driver’s available hours before assigning the next load.",
-    items: ["Vehicle locations and routes", "Driver hours and inspection alerts", "Trip history by vehicle"]
+    items: ["Vehicle locations and routes", "Driver hours and inspection alerts", "Trip history by vehicle"],
+    image: tracking, alt: "A dashboard-mounted phone shows a GPS route."
   },
   {
     id: "dispatch", label: "Dispatch & loads", title: "Follow each load from pickup to delivery",
@@ -30,13 +33,13 @@ const modules = [
     id: "maintenance", label: "Maintenance", title: "Plan service around your loads",
     copy: "See open defects, upcoming service and repairs for each truck and trailer. Check the equipment record before sending a unit back on the road.",
     items: ["Inspection reports", "Work orders and service dates", "Repair costs by vehicle"],
-    image: truck, alt: "A tractor-trailer on a mountain highway"
+    image: service, alt: "Technicians work on an engine cylinder head."
   },
   {
     id: "payroll", label: "Payroll & invoicing", title: "Turn completed trips into payroll and invoices",
     copy: "Review mileage and expenses against each load. Use those records to prepare driver pay and customer invoices.",
     items: ["Driver mileage and pay", "Expense reimbursements", "Invoice drafts by load"],
-    image: driver, alt: "A driver at the wheel of a truck"
+    image: invoicing, alt: "A team member prepares an invoice on a laptop."
   }
 ];
 
@@ -81,20 +84,6 @@ function Header({ account }) {
   );
 }
 
-function HighwayVideo() {
-  const [failed, setFailed] = useState(false);
-  if (failed) return (
-    <>
-      <img src={poster} alt="Trucks travelling along a highway at sunrise" />
-      <span className="video-notice" role="status">Video unavailable</span>
-    </>
-  );
-  return (
-    <video muted playsInline loop controls preload="none" poster={poster} aria-label="Trucks travelling on a highway"
-      src="https://assets.mixkit.co/videos/39943/39943-720.mp4" onError={() => setFailed(true)} />
-  );
-}
-
 function Platform() {
   const [index, setIndex] = useState(0);
   const selected = modules[index];
@@ -132,7 +121,7 @@ function Platform() {
           </ul>
         </div>
         <div className="feature-media">
-          {selected.image ? <img src={selected.image} alt={selected.alt} loading="lazy" /> : <HighwayVideo />}
+          <img src={selected.image} alt={selected.alt} loading="lazy" />
         </div>
       </div>
     </section>
@@ -174,7 +163,7 @@ export function LandingPage({ onAuthenticated }) {
                   <p className="hero-intro">Plan loads, track trucks and manage maintenance, payroll and invoicing from one dashboard.</p>
                   <div className="hero-links">
                     <a className="site-button" href="#sign-up">Get started <Icon name="arrow" size={19} /></a>
-                    <a className="site-button secondary" href="#platform">Explore platform <Icon name="down" size={18} /></a>
+                    <FleetTour />
                   </div>
                 </div>
               </div>
