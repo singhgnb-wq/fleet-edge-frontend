@@ -1,212 +1,236 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AuthView } from "../components/features/auth/AuthView.jsx";
+import { FleetBrand } from "../components/FleetBrand.jsx";
+import { Icon } from "../components/Icon.jsx";
+import highway from "../assets/images/fleet-highway.webp";
+import poster from "../assets/images/heroHighway.webp";
+import yard from "../assets/images/distributionYard.webp";
+import driver from "../assets/images/driverCab.webp";
+import truck from "../assets/images/fleet-road.webp";
 import "../styles/landing.css";
-import { heroHighway, distributionYard, driverCab } from "./landingImages.js";
 
-const modules = {
-  tracking: {
-    label: "Live Tracking",
-    title: "Easy integration with tracking systems",
-    text: "Connect your existing GPS and ELD tracking systems to Fleet Edge and see every vehicle in real time — positions, routes, and ETAs in one live view, so dispatch answers from facts, not phone calls.",
-    items: ["Easy integration with tracking systems", "Live fleet map", "Route and ETA view", "Geofence and idle alerts", "Trip history per vehicle"]
+const links = [
+  ["platform", "Platform"], ["why", "Why Fleet Edge"], ["how-it-works", "How it works"],
+  ["pricing", "Pricing"], ["faq", "FAQ"]
+];
+
+const modules = [
+  {
+    id: "tracking", label: "Live tracking", title: "Connect your tracking systems",
+    copy: "Bring GPS and electronic logging device (ELD) data into Fleet Edge. Dispatchers can check a truck’s location and the driver’s available hours before assigning the next load.",
+    items: ["Vehicle locations and routes", "Driver hours and inspection alerts", "Trip history by vehicle"]
   },
-  maintenance: {
-    label: "Maintenance",
-    title: "Service work, never missed",
-    text: "Service schedules, inspections, and work orders live on the vehicle record, with reminders before work is due.",
-    items: ["Service reminders", "Digital inspections", "Work orders and approvals", "Full history per vehicle"]
+  {
+    id: "dispatch", label: "Dispatch & loads", title: "Follow each load from pickup to delivery",
+    copy: "Assign a driver, truck and trailer to each load. Keep appointment times and shipping documents with the trip so the next dispatcher can pick up where you left off.",
+    items: ["Pickup and delivery appointments", "Driver and equipment assignments", "Load status and proof of delivery"],
+    image: yard, alt: "Trucks parked at loading bays in a distribution yard"
   },
-  dispatch: {
-    label: "Dispatch & Loads",
-    title: "Plan loads without the chaos",
-    text: "Create loads, assign drivers and equipment, and follow each trip from booking to delivery in one dispatch view.",
-    items: ["Load planning and assignment", "Driver and equipment matching", "Status from booking to delivery", "Documents with the load"]
+  {
+    id: "maintenance", label: "Maintenance", title: "Plan service around your loads",
+    copy: "See open defects, upcoming service and repairs for each truck and trailer. Check the equipment record before sending a unit back on the road.",
+    items: ["Inspection reports", "Work orders and service dates", "Repair costs by vehicle"],
+    image: truck, alt: "A tractor-trailer on a mountain highway"
   },
-  payroll: {
-    label: "Payroll & Invoicing",
-    title: "Pay and billing from real work",
-    text: "Driver pay, expenses, and customer invoicing prepared from the loads and records already in the system.",
-    items: ["Driver payroll preparation", "Expense tracking", "Customer invoicing", "Vendor cost records"]
+  {
+    id: "payroll", label: "Payroll & invoicing", title: "Turn completed trips into payroll and invoices",
+    copy: "Review mileage and expenses against each load. Use those records to prepare driver pay and customer invoices.",
+    items: ["Driver mileage and pay", "Expense reimbursements", "Invoice drafts by load"],
+    image: driver, alt: "A driver at the wheel of a truck"
   }
-};
-
-const reasons = [
-  ["One source of truth", "Dispatch, operations, and finance work from the same live information — no duplicate entry or spreadsheet wrangling."],
-  ["Alerts that matter, only", "Geofence, idle, service-due, and compliance alerts tuned so your team stops ignoring them."],
-  ["Compliance without paperwork piles", "Inspections and driver records captured in the app and filed automatically for audit."],
-  ["Driver-friendly experience", "A clear driver experience for assignments, documents, and updates from the road."]
 ];
 
 const steps = [
-  ["01", "Create your account", "Sign up with Google, Apple, or your work email. A company admin approves new access."],
-  ["02", "Set up your operation", "Add vehicles, drivers, customers, and the modules your team uses every day."],
-  ["03", "Run from one dashboard", "Dispatch, tracking, maintenance, and payroll stay connected as work moves."]
+  ["Create an account", "Sign up with your work email, Google or Apple. Your company admin approves access."],
+  ["Set up your fleet", "Add trucks, trailers, drivers and customers. Choose which tools each team member can use."],
+  ["Dispatch a load", "Assign equipment, follow the trip and review the paperwork when the load arrives."]
 ];
 
 const faqs = [
-  ["Who is Fleet Edge for?", "Logistics and transportation teams that manage drivers, loads, fleet maintenance, payroll, and related operations."],
-  ["How much does Fleet Edge cost?", "Rates are not listed publicly. Please contact our support team and we will discuss pricing for your fleet and the modules you need."],
-  ["How do I get access?", "Sign in with Google, Apple, or your work email. New accounts are approved by a company admin before access."],
-  ["I already use Fleet Edge. Has anything changed?", "No. Your account, data, and sign-in remain the same."]
+  ["Who is Fleet Edge for?", "Fleet Edge helps dispatchers, drivers, fleet managers and finance teams coordinate freight from booking through invoicing."],
+  ["Can I use my existing GPS or ELD system?", "Fleet Edge supports connections to tracking providers. Check with your company admin to see which providers are configured for your fleet."],
+  ["How does pricing work?", "Pricing depends on your fleet size and the modules you need. Contact the Fleet Edge support team for a quote."],
+  ["How do I get access?", "Choose Get started to create an account. A company admin must approve new access. If you already use Fleet Edge, sign in with your existing account."]
 ];
 
+function Header({ account }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  function close() { setOpen(false); }
+
+  return (
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) { close(); toggle.current.focus(); }
+    }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}>
+      <div className="site-width header-row">
+        <a href="#top" aria-label="Fleet Edge home" onClick={close}><FleetBrand /></a>
+        {account ? <a className="home-link" href="#top"><Icon name="back" size={17} />Back to home</a> : (
+          <>
+            <a className="site-button header-signin" href="#sign-in" onClick={close}>Sign in <Icon name="arrow" size={17} /></a>
+            <button className="site-menu" aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)} ref={toggle}>
+              <Icon name={open ? "close" : "menu"} size={24} />
+            </button>
+            <nav id="site-navigation" className={open ? "is-open" : ""} aria-label="Main">
+              {links.map(([id, label]) => <a key={id} href={"#" + id} onClick={close}>{label}</a>)}
+            </nav>
+          </>
+        )}
+      </div>
+    </header>
+  );
+}
+
+function HighwayVideo() {
+  const [failed, setFailed] = useState(false);
+  if (failed) return (
+    <>
+      <img src={poster} alt="Trucks travelling along a highway at sunrise" />
+      <span className="video-notice" role="status">Video unavailable</span>
+    </>
+  );
+  return (
+    <video muted playsInline loop controls preload="none" poster={poster} aria-label="Trucks travelling on a highway"
+      src="https://assets.mixkit.co/videos/39943/39943-720.mp4" onError={() => setFailed(true)} />
+  );
+}
+
+function Platform() {
+  const [index, setIndex] = useState(0);
+  const selected = modules[index];
+
+  function moveTab(event) {
+    const last = modules.length - 1;
+    const keys = { ArrowLeft: index ? index - 1 : last, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    const next = keys[event.key];
+    setIndex(next);
+    event.currentTarget.children[next].focus();
+  }
+
+  return (
+    <section id="platform" aria-label="Platform">
+      <div className="platform-bar">
+        <div className="site-width platform-tabs" role="tablist" aria-label="Platform modules" onKeyDown={moveTab}>
+          {modules.map(({ id, label }, position) => (
+            <button key={id} id={"tab-" + id} role="tab" aria-selected={index === position}
+              aria-controls="module-panel" tabIndex={index === position ? 0 : -1} onClick={() => setIndex(position)}>
+              <Icon name={id} size={25} />{label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="site-width site-section feature-split" role="tabpanel" tabIndex={0}
+        id="module-panel" aria-labelledby={"tab-" + selected.id}>
+        <div>
+          <p className="site-kicker">{selected.label}</p>
+          <h2>{selected.title}</h2>
+          <p>{selected.copy}</p>
+          <ul className="feature-list">
+            {selected.items.map((item) => <li key={item}><Icon name="check" size={18} />{item}</li>)}
+          </ul>
+        </div>
+        <div className="feature-media">
+          {selected.image ? <img src={selected.image} alt={selected.alt} loading="lazy" /> : <HighwayVideo />}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function LandingPage({ onAuthenticated }) {
-  const [active, setActive] = useState("tracking");
-  const [showSignIn, setShowSignIn] = useState(
-    () => typeof window !== "undefined" && window.location.hash === "#sign-in"
-  );
-  const openSignIn = () => {
-    setShowSignIn(true);
-    window.location.hash = "sign-in";
-    window.scrollTo({ top: 0 });
-  };
-  const closeSignIn = () => {
-    setShowSignIn(false);
-    window.location.hash = "top";
-    window.scrollTo({ top: 0 });
-  };
-  if (showSignIn) {
-    return (
-      <main className="landing-page landing-signin-page">
-        <header className="landing-header">
-          <button className="landing-logo landing-logo-button" onClick={closeSignIn} aria-label="Back to Fleet Edge home">
-            <span className="landing-logo-mark">FE</span><span>Fleet Edge</span>
-          </button>
-          <button className="landing-btn landing-btn-ghost landing-btn-small" onClick={closeSignIn}>← Back to home</button>
-        </header>
-        <section className="landing-signin-hero">
-          <p className="landing-kicker">Welcome back</p>
-          <h1>Sign in</h1>
-          <p>Choose how you would like to sign in to Fleet Edge.</p>
-        </section>
-        <div className="landing-auth landing-auth-page">
-          <AuthView onAuthenticated={onAuthenticated} />
-        </div>
-        <p className="landing-signin-note">
-          New here? Create an account from the sign-in options above — a company
-          admin will approve your access. For pricing, contact our support team.
-        </p>
-      </main>
-    );
-  }
-  const module = modules[active];
+  const [hash, setHash] = useState(() => window.location.hash);
+  const account = hash === "#sign-in" || hash === "#sign-up";
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  useEffect(() => {
+    if (account || !hash || hash === "#top") window.scrollTo(0, 0);
+    else document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, account]);
+
   return (
-    <main className="landing-page">
-      <header className="landing-header">
-        <a className="landing-logo" href="#top"><span className="landing-logo-mark">FE</span><span>Fleet Edge</span></a>
-        <nav className="landing-nav" aria-label="Main">
-          <a href="#platform">Platform</a><a href="#why">Why Fleet Edge</a>
-          <a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-        </nav>
-        <button className="landing-btn landing-btn-small" onClick={openSignIn}>Sign in</button>
-      </header>
-
-      <section className="landing-hero" id="top">
-        <div>
-          <p className="landing-kicker landing-kicker-animated"><span className="landing-live-dot" aria-hidden="true" />Fleet management platform</p>
-          <h1 className="landing-headline"><span className="landing-line landing-line-1">Complete fleet management,</span><span className="landing-line landing-line-2"><em>from dispatch to delivery.</em></span></h1>
-          <p className="landing-intro">
-            Manage loads, drivers, live tracking, maintenance, payroll, and
-            invoicing from one connected platform built for transportation
-            companies.
-          </p>
-          <div className="landing-actions">
-            <button className="landing-btn" onClick={openSignIn}>Sign in to Fleet Edge</button>
-            <a className="landing-btn landing-btn-ghost" href="#platform">See the platform</a>
-          </div>
-          <p className="landing-note">Built for dispatchers, drivers, operations managers, and finance teams.</p>
-        </div>
-        <div className="landing-hero-video-wrap">
-          <video className="landing-hero-photo landing-hero-video" autoPlay muted loop playsInline
-            poster={heroHighway} aria-label="Aerial video of trucks travelling on a highway">
-            <source src="https://assets.mixkit.co/videos/39943/39943-720.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </section>
-
-      <section className="landing-strip" aria-label="Capabilities">
-        {["Dispatch", "Live Tracking", "Fleet", "Maintenance", "Compliance", "Driver App", "Payroll", "Invoicing"].map((c) => <span key={c}>{c}</span>)}
-      </section>
-
-      <section className="landing-photo-band">
-        <img src={distributionYard}
-          alt="Aerial night view of a distribution yard with trucks docked at loading bays" />
-        <div>
-          <p className="landing-kicker">Built for busy yards</p>
-          <h2>Designed for operations that run around the clock</h2>
-          <p>Whether you manage a local fleet or units across provinces, your team works from the same accurate, up-to-date information — day or night.</p>
-        </div>
-      </section>
-
-      <section className="landing-section" id="platform">
-        <p className="landing-kicker">The platform</p>
-        <h2>One connected system for your entire operation</h2>
-        <p className="landing-lede">Replace disconnected tools and spreadsheets with integrated modules that share the same vehicle, driver, and load records.</p>
-        <div className="landing-tabs" role="tablist" aria-label="Platform modules">
-          {Object.entries(modules).map(([key, m]) => (
-            <button key={key} role="tab" aria-selected={active === key}
-              className={active === key ? "is-active" : ""} onClick={() => setActive(key)}>{m.label}</button>
-          ))}
-        </div>
-        <article className="landing-module">
-          <h3>{module.title}</h3>
-          <p>{module.text}</p>
-          <ul>{module.items.map((i) => <li key={i}>{i}</li>)}</ul>
-        </article>
-      </section>
-
-      <section className="landing-section" id="why">
-        <p className="landing-kicker">Why Fleet Edge</p>
-        <h2>Why transportation teams choose Fleet Edge</h2>
-        <div className="landing-driver">
-          <img src={driverCab}
-            alt="A Fleet Edge driver at the wheel of a semi-truck on the highway, using the in-cab display" />
-          <div>
-            <h3>Made for the people in the cab</h3>
-            <p>A clear driver experience for assignments, inspections, documents, and updates from the road — so drivers spend less time on paperwork and more time driving safely.</p>
-          </div>
-        </div>
-        <div className="landing-grid">
-          {reasons.map(([title, text]) => (
-            <article className="landing-card" key={title}><h3>{title}</h3><p>{text}</p></article>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section" id="how-it-works">
-        <p className="landing-kicker">Getting started</p>
-        <h2>Get started in three simple steps</h2>
-        <div className="landing-grid landing-grid-3">
-          {steps.map(([n, title, text]) => (
-            <article className="landing-step" key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>
-          ))}
-        </div>
-      </section>
-
-
-      <section className="landing-pricing" id="pricing">
-        <p className="landing-kicker">Pricing</p>
-        <h2>Talk to our support team about rates</h2>
-        <p>Every fleet is different, so we do not publish rates on this page. Contact our support team and we will discuss pricing based on your fleet size and the modules you need.</p>
-        <button className="landing-btn" onClick={openSignIn}>Sign in to get started</button>
-      </section>
-
-      <section className="landing-section" id="faq">
-        <p className="landing-kicker">Questions</p>
-        <h2>Frequently asked questions</h2>
-        <div className="landing-faq">
-          {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-        </div>
-      </section>
-
-      <footer className="landing-footer">
-        <span><strong>Fleet Edge</strong> — complete fleet management, from dispatch to delivery.</span>
-        <nav aria-label="Footer">
-          <a href="#platform">Platform</a><a href="#how-it-works">How it works</a>
-          <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><button className="landing-footer-signin" onClick={openSignIn}>Sign in</button>
-        </nav>
-      </footer>
-    </main>
+    <div className="landing-page" id="top">
+      <Header account={account} />
+      {account ? (
+        <main className="account-layout">
+          <div className="account-art" />
+          <AuthView onAuthenticated={onAuthenticated} isSignUp={hash === "#sign-up"} />
+        </main>
+      ) : (
+        <>
+          <main>
+            <section className="site-hero">
+              <img className="hero-road" src={highway} alt="" fetchPriority="high" />
+              <div className="site-width">
+                <div className="hero-content">
+                  <p className="site-kicker">Fleet management software</p>
+                  <h1>From dispatch<br /><em>to delivery.</em></h1>
+                  <p className="hero-intro">Plan loads, track trucks and manage maintenance, payroll and invoicing from one dashboard.</p>
+                  <div className="hero-links">
+                    <a className="site-button" href="#sign-up">Get started <Icon name="arrow" size={19} /></a>
+                    <a className="site-button secondary" href="#platform">Explore platform <Icon name="down" size={18} /></a>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <Platform />
+            <section id="why" className="contrast-section">
+              <div className="site-width site-section feature-split">
+                <div className="feature-media"><img src={driver} alt="Driver in the cab of a semi-truck" loading="lazy" /></div>
+                <div>
+                  <p className="site-kicker">Why Fleet Edge</p>
+                  <h2>One trip record for the whole team</h2>
+                  <p>When a customer calls about a delivery, dispatch can check the load, the assigned driver and the latest update together.</p>
+                  <p>Drivers can submit expenses and report issues from the road. Maintenance and finance teams can review them against the same trip.</p>
+                </div>
+              </div>
+            </section>
+            <section className="site-width site-section" id="how-it-works">
+              <p className="site-kicker">How it works</p>
+              <h2>Start with your first load</h2>
+              <ol className="setup-steps">
+                {steps.map(([title, copy], i) => <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}
+              </ol>
+            </section>
+            <section id="pricing" className="pricing-section">
+              <div className="site-width">
+                <div>
+                  <p className="site-kicker">Pricing</p>
+                  <h2>Pricing for your fleet</h2>
+                  <p>Contact our support team for a quote based on the number of vehicles you manage and the modules your team needs.</p>
+                </div>
+                <a className="site-button" href="#sign-in">Sign in to Fleet Edge <Icon name="arrow" /></a>
+              </div>
+            </section>
+            <section className="site-width site-section site-faq" id="faq">
+              <div><p className="site-kicker">FAQ</p><h2>Frequently asked questions</h2></div>
+              <div>
+                {faqs.map(([question, answer]) => (
+                  <details key={question}>
+                    <summary>{question}<Icon name="plus" /></summary>
+                    <p>{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </main>
+          <footer className="site-footer">
+            <div className="site-width">
+              <a href="#top" aria-label="Back to top"><FleetBrand /></a>
+              <nav aria-label="Footer">
+                {links.map(([id, label]) => <a key={id} href={"#" + id}>{label}</a>)}
+                <a href="#sign-in">Sign in</a>
+              </nav>
+            </div>
+          </footer>
+        </>
+      )}
+    </div>
   );
 }

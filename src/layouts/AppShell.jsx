@@ -1,50 +1,62 @@
-import React from "react";
+import React, { useRef, useState } from "react";
+import { FleetBrand } from "../components/FleetBrand.jsx";
+import { Icon } from "../components/Icon.jsx";
 
-export function AppShell({ app, viewTitle, authSession, navItems, overflowNavItems = [], canAccess, setView, syncTracking, openTripModal, signOut, children }) {
+const icons = { customers: "people", employees: "people", vendors: "people", trailers: "trucks", admin: "compliance" };
+
+export function AppShell({ app, viewTitle, authSession, navItems, overflowNavItems = [], canAccess, setView, syncTracking, trackingLoading, openTripModal, signOut, children }) {
   const user = authSession?.user;
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
   const showNewTrip = canAccess("dispatch") && app.activeView !== "admin";
-  const overflowActive = overflowNavItems.some(([id]) => id === app.activeView);
+  const current = app.activeView === "loadDetail" ? "dispatch" : app.activeView;
+  const overflowActive = overflowNavItems.some(([id]) => id === current);
 
   return (
     <div className="app-shell">
-      <aside className="sidebar" aria-label="Main navigation">
+      <aside className="sidebar" onKeyDown={(event) => {
+        if (event.key === "Escape" && open) { setOpen(false); toggle.current.focus(); }
+      }}>
         <div className="brand">
-          <div className="brand-mark">FE</div>
-          <div><strong>Fleet Edge</strong><span>Command center</span></div>
+          <FleetBrand />
+          <button className="nav-toggle" aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open} aria-controls="app-navigation" ref={toggle} onClick={() => setOpen(!open)}>
+            <Icon name={open ? "close" : "menu"} size={24} />
+          </button>
         </div>
-        <nav className="nav-list">
-          {navItems.map(([id, icon, label]) => {
-            const isMore = id === "more";
-            const active = app.activeView === id || (isMore && overflowActive);
-            return (
-              <button key={id} className={`nav-item ${active ? "active" : ""}`} title={label} onClick={() => setView(id)}>
-                <span className="icon">{icon}</span>
-                <span className="nav-label">{label}</span>
-                {isMore && overflowNavItems.length > 0 && <span className="nav-count">{overflowNavItems.length}</span>}
-              </button>
-            );
-          })}
-        </nav>
-        <div className="sync-panel">
-          <span className="status-dot"></span>
-          <div><strong>Tracking Sync</strong><span>{app.syncTime}</span></div>
+        <div className={open ? "nav-body expanded" : "nav-body"} id="app-navigation">
+          <nav className="nav-list" aria-label="Main navigation">
+            {navItems.map(([id, , label]) => {
+              const isMore = id === "more";
+              const active = current === id || (isMore && overflowActive);
+              return (
+                <button key={id} className={active ? "nav-item active" : "nav-item"} title={label}
+                  aria-current={active ? "page" : undefined} onClick={() => { setOpen(false); setView(id); }}>
+                  <Icon name={icons[id] || id} size={19} />
+                  <span className="nav-label">{label}</span>
+                  {isMore && overflowNavItems.length > 0 && <span className="nav-count" aria-hidden="true">{overflowNavItems.length}</span>}
+                </button>
+              );
+            })}
+          </nav>
+          <div className="user-chip" title={user?.email}>
+            <span>{user?.name?.slice(0, 1) || "U"}</span>
+            <div><strong>{user?.name || "Fleet user"}</strong><em>{user?.role || "Operator"}</em></div>
+            <button title="Sign out" aria-label="Sign out" onClick={signOut}><Icon name="logout" /></button>
+          </div>
         </div>
       </aside>
-
       <main className="main">
         <header className="topbar">
-          <div>
-            <p className="eyebrow">Transportation management</p>
-            <h1>{viewTitle}</h1>
-          </div>
+          <h1>{viewTitle}</h1>
           <div className="top-actions">
-            <div className="user-chip" title={user?.email}>
-              <span>{user?.name?.slice(0, 1) || "U"}</span>
-              <div><strong>{user?.name || "Fleet user"}</strong><em>{user?.role || "Operator"}</em></div>
-            </div>
-            <button className="icon-button" title="Sync tracking data" onClick={() => syncTracking()}>↻</button>
-            {showNewTrip && <button className="primary-button" onClick={openTripModal}>New Load</button>}
-            <button className="ghost-button" onClick={signOut}>Sign out</button>
+            {canAccess("tracking") && (
+              <button className="ghost-button sync-button" aria-label="Sync tracking data" title={"Tracking sync · " + app.syncTime}
+                disabled={trackingLoading} onClick={() => syncTracking()}>
+                <Icon name="sync" size={17} /><span>{trackingLoading ? "Syncing…" : "Sync tracking"}</span>
+              </button>
+            )}
+            {showNewTrip && <button className="primary-button" onClick={openTripModal}><Icon name="plus" size={18} />New Load</button>}
           </div>
         </header>
         {children}

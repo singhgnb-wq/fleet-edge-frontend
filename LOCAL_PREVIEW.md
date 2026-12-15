@@ -1,23 +1,32 @@
-# Local preview
+# Review the Fleet Edge redesign locally
 
-Do **not** double-click `index.html` to preview this app. It is a
-React/Vite app, and browsers block its JavaScript modules when the page
-is opened directly as a `file://` page. You will see a CORS error for
-`src/main.jsx` and a blank page.
+In GitHub Desktop, choose **Fetch origin**, then select the branch
+`design/royal-blue-refresh` under **Current branch**. Choose **Repository → Open
+in Terminal**.
 
-Run the dev server instead:
+With Node.js and npm installed, run the following commands from the repository
+folder.
 
 ```powershell
-cd C:\Users\HP\Documents\GitHub\fleet-edge-frontend
-npm install
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-Keep that terminal open, then open the local address Vite prints
-(usually http://localhost:5173) in your browser.
+Open the Local address printed by Vite in your browser. Keep the terminal open
+until you finish reviewing. Press Ctrl+C to stop the server.
 
-To review the premium dark landing page branch in GitHub Desktop,
-click **Fetch origin**, then select the `premium-dark-home` branch
-before running the commands above. Switch back to `main` afterwards.
+## What to check
 
-Press `Ctrl + C` in the terminal to stop the dev server.
+- On the homepage, try the four platform tabs, Pricing and FAQ.
+- At phone width, open the menu, select a section and check browser Back.
+- Visit Sign in and Get started, then return to the homepage.
+- For signed-in workflows, use a development API and a test account. Vite's
+  development server defaults to `http://localhost:8080` for API calls when
+  `VITE_API_BASE_URL` is unset. Check any local overrides before signing in.
+
+This is a React application. Opening the source index.html file directly will
+not start Vite. The separate offline HTML design preview works without Vite
+and uses sample data.
+
+The production configuration can point to the live API. No deployment or
+upload is needed for this review.

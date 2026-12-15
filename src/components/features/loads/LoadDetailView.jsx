@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { tripRevenue } from "../../../utils/trips.js";
 import { Badge } from "../../Badge.jsx";
 import { CardLine } from "../../CardLine.jsx";
 import { apiRequest } from "../../../services/authService.js";

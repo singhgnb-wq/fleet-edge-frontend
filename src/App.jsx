@@ -26,6 +26,7 @@ function App() {
   const [tripModalOpen, setTripModalOpen] = useState(false);
   const [editingTripId, setEditingTripId] = useState("");
   const [trackingLoading, setTrackingLoading] = useState(false);
+  const [dashboardReady, setDashboardReady] = useState(false);
   const [moduleCatalog, setModuleCatalog] = useState([]);
   const [loadReview, setLoadReview] = useState(null);
   const [repairReview, setRepairReview] = useState(null);
@@ -83,23 +84,14 @@ function App() {
   useEffect(() => {
     if (hasValidSession) return undefined;
     if (new URLSearchParams(window.location.search).get("code")) return undefined;
-    const redirectToLogin = () => {
-      const loginUrl = `${window.location.origin}${window.location.pathname}`;
-      if (window.location.href !== loginUrl) {
-        window.history.replaceState({}, document.title, loginUrl);
-      }
-    };
     if (authSession) {
       clearStoredSession();
       setAuthSession(null);
     }
-    redirectToLogin();
-    window.addEventListener("hashchange", redirectToLogin);
-    window.addEventListener("popstate", redirectToLogin);
-    return () => {
-      window.removeEventListener("hashchange", redirectToLogin);
-      window.removeEventListener("popstate", redirectToLogin);
-    };
+    // Preserve the landing page anchors and browser history for public pages.
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
   }, [authSession, hasValidSession]);
 
   useEffect(() => {
@@ -110,7 +102,7 @@ function App() {
   }, [app.activeView, hasValidSession, visibleNavItems, allAccessibleNavItems, accessibleModules, hasNavOverflow]);
 
   useEffect(() => {
-    if (!hasValidSession) return;
+    if (!hasValidSession) { setDashboardReady(false); return; }
     let cancelled = false;
     const canLoadAny = (moduleIds) => moduleIds.some((moduleId) => accessibleModules.includes(moduleId));
     const requestIfAllowed = (moduleIds, path, fallback = {}) => canLoadAny(Array.isArray(moduleIds) ? moduleIds : [moduleIds])
@@ -153,7 +145,10 @@ function App() {
         webhookEvents
       ]) => {
         if (cancelled) return;
-        if (modules.length) setModuleCatalog(modules);
+        if (modules.length) {
+          setModuleCatalog((current) => JSON.stringify(current) === JSON.stringify(modules) ? current : modules);
+        }
+        setDashboardReady(true);
         const serverState = {};
         const nextTrips = collection(trips, "trips");
         const nextEmployees = collection(employeeSnapshot, "employees");
@@ -565,10 +560,15 @@ function App() {
         canAccess={canAccess}
         setView={setView}
         syncTracking={syncTracking}
+        trackingLoading={trackingLoading}
         openTripModal={openNewTripModal}
         signOut={signOut}
       >
-        {app.activeView === "dashboard" && canAccess("dashboard") && <DashboardView app={app} setView={setView} openLoad={openLoad} />}
+        {app.activeView === "dashboard" && canAccess("dashboard") && (
+          dashboardReady
+            ? <DashboardView app={app} canAccess={canAccess} setView={setView} openLoad={openLoad} />
+            : <p role="status">Loading dashboard…</p>
+        )}
         {app.activeView === "loadDetail" && selectedTrip && canAccess("loadDetail") && (
           <LoadDetailView
             app={app}

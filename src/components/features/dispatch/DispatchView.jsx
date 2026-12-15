@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Icon } from "../../Icon.jsx";
 import { Badge } from "../../Badge.jsx";
 import { LoadingIndicator } from "../../LoadingIndicator.jsx";
 import { PagedTableFooter } from "../../PagedTableFooter.jsx";
@@ -100,6 +101,13 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
     });
   }, [app.trips, app.filter, filters, loadTypeFilter, sort]);
 
+  const selected = rows.find((row) => row.id === selectedLoadId);
+
+  function selectLoad(id) {
+    setSelectedLoadId(id);
+    setApp((current) => ({ ...current, selectedTripId: id }));
+  }
+
   function toggleSort(key) {
     setSort((current) => ({ key, direction: current.key === key && current.direction === "asc" ? "desc" : "asc" }));
   }
@@ -111,7 +119,7 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
   }
 
   function addNote() {
-    if (!selectedLoadId || !noteText.trim()) return;
+    if (!selected || !noteText.trim()) return;
     setApp((current) => ({
       ...current,
       trips: current.trips.map((trip) => trip.id === selectedLoadId
@@ -149,23 +157,15 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
           <h1>Load Board</h1>
         </div>
         <div className="dispatch-actions">
-          <button className="ghost-button" onClick={onBackToDashboard}>Back to Dashboard</button>
-          <button className="primary-button plus-button" onClick={() => setTripModalOpen(true)} title="New Load">+</button>
+          <button className="ghost-button" onClick={onBackToDashboard}><Icon name="back" size={17} />Dashboard</button>
+          <button className="primary-button" onClick={() => setTripModalOpen(true)}><Icon name="plus" size={17} />New Load</button>
         </div>
       </header>
 
       <div className="dispatch-toolbar" aria-label="Load board tools">
-        <button className="icon-button" title="Filter loads">⌕</button>
-        <button className="icon-button" title="Clear filters" onClick={clearFilters}>⌧</button>
-        <button className="icon-button" title="Refresh board" onClick={() => loadTripPage()}>↻</button>
-        <button className="icon-button" title="Time">◷</button>
-        <button className="icon-button" title="Date">▣</button>
-        <button className="icon-button" title="Download">⇩</button>
-        <button className="icon-button" title="Add note to selected load" onClick={addNote}>✎</button>
-        <button className="icon-button" title="Table settings" onClick={() => setSettingsOpen((current) => !current)}>⚙</button>
-        <div className="segmented" role="tablist" aria-label="Status filters">
+        <div className="segmented" role="group" aria-label="Status filters">
           {["All", "Scheduled", "In Transit", "Delivered"].map((filter) => (
-            <button key={filter} className={`segment ${app.filter === filter ? "active" : ""}`} onClick={() => setApp((current) => ({ ...current, filter }))}>{filter}</button>
+            <button key={filter} aria-pressed={app.filter === filter} className={`segment ${app.filter === filter ? "active" : ""}`} onClick={() => setApp((current) => ({ ...current, filter }))}>{filter}</button>
           ))}
         </div>
         <label className="compact-field">Load Type
@@ -174,6 +174,13 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
             {loadTypeOptions.map((type) => <option key={type}>{type}</option>)}
           </select>
         </label>
+        <div className="dispatch-actions">
+          <button className="ghost-button" onClick={clearFilters}>Clear filters</button>
+          <button className="ghost-button" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(!settingsOpen)}>
+            <Icon name="columns" size={16} />Columns
+          </button>
+          <button className="icon-button" title="Refresh board" aria-label="Refresh board" disabled={loadingPage} onClick={() => loadTripPage()}><Icon name="sync" size={17} /></button>
+        </div>
       </div>
       {loadingPage && <LoadingIndicator label="Loading load board" />}
 
@@ -183,7 +190,7 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
           <div className="module-check-grid">
             {defaultColumns.map(([key, label]) => (
               <label className="check-card" key={key}>
-                <input type="checkbox" checked={visibleColumns.includes(key)} onChange={(event) => {
+                <input type="checkbox" disabled={visibleColumns.length === 1 && visibleColumns.includes(key)} checked={visibleColumns.includes(key)} onChange={(event) => {
                   setVisibleColumns((current) => event.target.checked ? [...current, key] : current.filter((item) => item !== key));
                 }} />
                 {label}
@@ -194,9 +201,9 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
       )}
 
       <div className="note-bar">
-        <strong>{selectedLoadId || "Select a load"}</strong>
-        <input value={noteText} onChange={(event) => setNoteText(event.target.value)} placeholder="Type a note for the selected load" />
-        <button className="ghost-button" onClick={addNote}>Add Note</button>
+        <strong>{selected ? "Load #" + selected.id : "Select a load"}</strong>
+        <input disabled={!selected} aria-label="Dispatch note" value={noteText} onChange={(event) => setNoteText(event.target.value)} placeholder="Type a note for the selected load" />
+        <button className="ghost-button" disabled={!selected || !noteText.trim()} onClick={addNote}>Add Note</button>
       </div>
 
       <section className="table-panel dispatch-table-panel">
@@ -222,10 +229,14 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
             </thead>
             <tbody>
               {rows.map((trip) => (
-                <tr key={trip.id} className={selectedLoadId === trip.id ? "selected-row" : ""} onClick={() => {
-                  setSelectedLoadId(trip.id);
-                  setApp((current) => ({ ...current, selectedTripId: trip.id }));
-                }}>
+                <tr key={trip.id} className={selectedLoadId === trip.id ? "selected-row" : ""}
+                  tabIndex={0} aria-label={"Select load " + trip.id} onClick={() => selectLoad(trip.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      selectLoad(trip.id);
+                    }
+                  }}>
                   {defaultColumns.filter(([key]) => visibleColumns.includes(key)).map(([key]) => (
                     <td key={key}>{key === "status" ? <Badge status={trip.status} /> : tripValue(trip, key)}</td>
                   ))}
@@ -234,10 +245,11 @@ export function DispatchView({ app, setApp, openLoad, openEditLoad, setTripModal
             </tbody>
           </table>
         </div>
+        {!loadingPage && !rows.length && <p className="no-loads">No loads to display. Check your filters or create a new load.</p>}
         <div className="dispatch-footer">
           <span>{rows.length} loads shown</span>
-          <button className="ghost-button" disabled={!selectedLoadId} onClick={() => openEditLoad(selectedLoadId)}>Edit Selected Load</button>
-          <button className="primary-button" disabled={!selectedLoadId} onClick={() => openLoad(selectedLoadId)}>Open Selected Load</button>
+          <button className="ghost-button" disabled={!selected} onClick={() => openEditLoad(selectedLoadId)}>Edit load</button>
+          <button className="primary-button" disabled={!selected} onClick={() => openLoad(selectedLoadId)}>Open load</button>
         </div>
         <PagedTableFooter count={app.trips.length} pageInfo={pageInfo} loading={loadingPage} onReset={() => loadTripPage()} onNext={() => loadTripPage(pageInfo?.nextCursor)} />
       </section>

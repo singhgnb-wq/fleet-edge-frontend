@@ -52,11 +52,11 @@ export function TrackingView({ app, setApp, syncTracking, loading = false }) {
             {app.trips.map((trip, index) => (
               <button key={trip.id} className={`vehicle-pin pin-${index + 1}`} onClick={() => setApp((current) => ({ ...current, selectedTripId: trip.id }))}>{trip.truck}</button>
             ))}
-            <div className="load-popup">
+            {selectedLoad ? <div className="load-popup">
               <strong>{selectedLoad.id} - {selectedLoad.customer}</strong>
               <span>{selectedLoad.pickup} to {selectedLoad.drop}</span>
               <Badge status={selectedLoad.status} />
-            </div>
+            </div> : <p className="load-popup">No loads to display.</p>}
           </section>
           <aside className="panel vehicle-panel">
             <div className="panel-header"><h2>Vehicles</h2><Badge status="Live" /></div>
@@ -67,7 +67,7 @@ export function TrackingView({ app, setApp, syncTracking, loading = false }) {
               {app.trucks.map((truck, index) => (
                 <div key={truck.id}>
                   <strong>{truck.id}</strong>
-                  <span>{app.drivers[index]?.name || "Unassigned"} - {truck.odometer.toLocaleString()} miles</span>
+                  <span>{app.drivers[index]?.name || "Unassigned"} - {truck.odometer?.toLocaleString() ?? "—"} miles</span>
                 </div>
               ))}
             </div>
@@ -132,7 +132,7 @@ export function TrackingView({ app, setApp, syncTracking, loading = false }) {
               <tbody>
                 {app.drivers.map((driver, index) => {
                   const truck = app.trucks[index] || app.trucks[0];
-                  return <tr key={driver.id}><td><strong>{driver.name}</strong><br /><span className="route">{driver.id}</span></td><td>{truck.id}<br /><span className="route">{truck.providerAssetId}</span></td><td>{driver.duty}</td><td>{driver.hos} hrs</td><td>{driver.shift} hrs</td><td><Badge status={driver.dvir} /></td><td><Badge status={driver.status} /></td></tr>;
+                  return <tr key={driver.id}><td><strong>{driver.name}</strong><br /><span className="route">{driver.id}</span></td><td>{truck?.id ?? "Unassigned"}<br /><span className="route">{truck?.providerAssetId}</span></td><td>{driver.duty}</td><td>{driver.hos} hrs</td><td>{driver.shift} hrs</td><td><Badge status={driver.dvir} /></td><td><Badge status={driver.status} /></td></tr>;
                 })}
               </tbody>
             </table>

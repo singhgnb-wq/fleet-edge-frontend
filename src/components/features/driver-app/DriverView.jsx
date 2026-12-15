@@ -6,6 +6,7 @@ import { tripTotalMiles } from "../../../utils/trips.js";
 
 export function DriverView({ app, driverForTrip, driverExpenseStatus, submitDriverExpense, repairMessage, setRepairMessage, repairLanguage, setRepairLanguage, repairEmailStatus, startRepairVoiceNote, translateRepairMessage, sendRepairEmail }) {
   const trip = app.trips[0];
+  if (!trip) return <section className="panel">No trips to display.</section>;
   const driver = driverForTrip(trip);
   const driverExpenses = app.expenses.filter((expense) => expense.owner === trip.driver || expense.trip === trip.id);
 

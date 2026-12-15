@@ -28,6 +28,10 @@ export function MoreView({ app, setApp, setView, overflowItems = [], canAccess =
 
   function openItem(item) {
     const target = item[2];
+    if (item[4]) {
+      setView(target);
+      return;
+    }
     if (target === "tracking-apps") {
       setApp((current) => ({ ...current, selectedTrackingTab: "Apps" }));
       setView("tracking");
